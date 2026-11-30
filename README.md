@@ -27,6 +27,7 @@ Other messages you might see:
 - [`lilly-code`](https://lilly-code.gateway.llm.lilly.com) installed, and logged in (`lilly-code login`)
 - Node.js 18 or later
 - Claude Code
+- Windows, macOS or Linux
 
 ## Install (about a minute)
 
@@ -94,6 +95,7 @@ With the plugin: `/lilly_code_statusline:setup check` or `/lilly_code_statusline
 | `… Reset - 12/7/2026 *` | Numbers are more than 5 min old (network issue) | Shows last known values; clears itself |
 | `Budget (7d) unavailable` | No data could be fetched yet | `node scripts/install.js --check` |
 | Nothing under the prompt | `lilly-code configure` may have reset your settings | Run the installer again |
+| Nothing under the prompt after changing Node versions (nvm, Homebrew) | The status line uses the Node it was installed with | Run the installer again |
 
 ## How it works
 

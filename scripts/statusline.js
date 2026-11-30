@@ -117,8 +117,17 @@ function startBackgroundRefresh() {
 // ---------------------------------------------------------------- refresh
 
 function lillyCodeCandidates() {
-  const exe = process.platform === 'win32' ? 'lilly-code.exe' : 'lilly-code';
-  return ['lilly-code', path.join(HOME, '.local', 'bin', exe)];
+  // PATH first, then the usual install locations, because Claude Code may run
+  // this with a shorter PATH than your interactive shell.
+  if (process.platform === 'win32') {
+    return ['lilly-code', path.join(HOME, '.local', 'bin', 'lilly-code.exe')];
+  }
+  return [
+    'lilly-code',
+    path.join(HOME, '.local', 'bin', 'lilly-code'),
+    '/opt/homebrew/bin/lilly-code',
+    '/usr/local/bin/lilly-code',
+  ];
 }
 
 function getToken() {

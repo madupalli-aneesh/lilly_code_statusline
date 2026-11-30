@@ -55,7 +55,9 @@ const isOurs = sl => !!(sl && typeof sl.command === 'string' && sl.command.inclu
 function ourStatusLine() {
   return {
     type: 'command',
-    command: `node "${fwd(TARGET_SCRIPT)}"`,
+    // Full path to this Node, so it works even when Claude Code's shell has no
+    // `node` on PATH (common with nvm or Homebrew on macOS/Linux).
+    command: `"${fwd(process.execPath)}" "${fwd(TARGET_SCRIPT)}"`,
     padding: 0,
     refreshInterval: 30,
   };
