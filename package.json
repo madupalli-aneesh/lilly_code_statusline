@@ -1,0 +1,13 @@
+{
+  "name": "lilly-code-statusline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lilly Code 7-day budget under the Claude Code prompt",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/",
+    "install-statusline": "node scripts/install.js",
+    "uninstall-statusline": "node scripts/install.js --uninstall"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "lilly-code-statusline",
+  "owner": { "name": "Aneesh Madupalli" },
+  "plugins": [
+    {
+      "name": "lilly-code-statusline",
+      "source": "./",
+      "description": "Lilly Code 7-day budget under the Claude Code prompt",
+      "version": "1.0.0"
+    }
+  ]
+}
