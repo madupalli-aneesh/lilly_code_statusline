@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // lilly_code_statusline: shows your Lilly Code 7-day budget under the Claude Code prompt.
 //
-//   B (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0%  | $14.83 / $500.00  | R - 12/7/2026
+//   Budget (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0%  | $14.83 / $500.00  | Reset - 12/7/2026
 //
 // Claude Code runs this on every repaint, so it must be fast: it prints from a
 // cache file and, when the cache is old, refreshes it in a detached background
@@ -60,17 +60,17 @@ function format(c, now = Date.now()) {
   const stale = now - c.fetchedAt > STALE_AFTER_MS ? ' *' : '';
 
   return [
-    `B (${period}) ${tone(`${bar(pct)} ${pct.toFixed(1)}%`)}`,
-    `${money(c.cost)} / ${money(c.limit)}`,
-    `R - ${resetDate(c.resetAt)}${stale}`,
+    `Budget (${period}) ${tone(`${bar(pct)} ${pct.toFixed(1)}%`)}`,
+    `${money(c.cost)} / ${money(c.limit)} limit`,
+    `Reset - ${resetDate(c.resetAt)}${stale}`,
   ].join(' | ');
 }
 
 function render(cache, now = Date.now()) {
-  if (!cache) return 'B (7d) loading…';
-  if (cache.error === 'auth') return `B (7d) ${yellow('login needed')}`;
+  if (!cache) return 'Budget (7d) loading…';
+  if (cache.error === 'auth') return `Budget (7d) ${yellow('login needed')}`;
   if (cache.data) return format(cache.data, now);
-  return 'B (7d) unavailable';
+  return 'Budget (7d) unavailable';
 }
 
 // ---------------------------------------------------------------- cache
@@ -206,7 +206,7 @@ async function main() {
 }
 
 if (require.main === module) {
-  main().catch(() => process.stdout.write('B (7d) unavailable'));
+  main().catch(() => process.stdout.write('Budget (7d) unavailable'));
 }
 
 module.exports = { bar, format, render, resetDate };

@@ -6,19 +6,19 @@ Your **Lilly Code 7-day budget**, always visible under the Claude Code prompt.
 ╭──────────────────────────────────────────────────────────────╮
 │ >                                                            │
 ╰──────────────────────────────────────────────────────────────╯
-  B (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0% | $14.83 / $500.00 | R - 12/7/2026
+  Budget (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0% | $14.83 / $500.00 limit | Reset - 12/7/2026
 ```
 
 | Usage | Looks like |
 |---|---|
-| under 70% (green) | `B (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0% \| $14.83 / $500.00 \| R - 12/7/2026` |
-| 70–90% (yellow) | `B (7d) ▰▰▰▰▰▰▰▰▱▱ 78.4% \| $392.10 / $500.00 \| R - 12/7/2026` |
-| over 90% (red) | `B (7d) ▰▰▰▰▰▰▰▰▰▱ 95.2% \| $476.00 / $500.00 \| R - 12/7/2026` |
+| under 70% (green) | `Budget (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0% \| $14.83 / $500.00 limit \| Reset - 12/7/2026` |
+| 70–90% (yellow) | `Budget (7d) ▰▰▰▰▰▰▰▰▱▱ 78.4% \| $392.10 / $500.00 limit \| Reset - 12/7/2026` |
+| over 90% (red) | `Budget (7d) ▰▰▰▰▰▰▰▰▰▱ 95.2% \| $476.00 / $500.00 limit \| Reset - 12/7/2026` |
 
-- **B (7d)**: budget for the current 7-day window
+- **Budget (7d)**: budget for the current 7-day window
 - **▰▱ bar + %**: how much of it you've used (each block is 10%)
-- **$ / $**: spent so far / your limit
-- **R**: the date the budget resets
+- **$ / $ limit**: spent so far / your limit
+- **Reset**: the date the budget resets
 
 These are the same numbers as the **Budget (7d)** card on
 <https://lilly-code.gateway.llm.lilly.com/usage>.
@@ -90,10 +90,10 @@ With the plugin: `/lilly_code_statusline:setup check` or `/lilly_code_statusline
 
 | Line | Meaning | Fix |
 |---|---|---|
-| `B (7d) loading…` | First few seconds after install | Wait a moment |
-| `B (7d) login needed` | Your `lilly-code` token has expired | `lilly-code login` |
-| `… R - 12/7/2026 *` | Numbers are more than 5 min old (network issue) | Shows last known values; clears itself |
-| `B (7d) unavailable` | No data could be fetched yet | `node scripts/install.js --check` |
+| `Budget (7d) loading…` | First few seconds after install | Wait a moment |
+| `Budget (7d) login needed` | Your `lilly-code` token has expired | `lilly-code login` |
+| `… Reset - 12/7/2026 *` | Numbers are more than 5 min old (network issue) | Shows last known values; clears itself |
+| `Budget (7d) unavailable` | No data could be fetched yet | `node scripts/install.js --check` |
 | Nothing under the prompt | `lilly-code configure` may have reset your settings | Run the installer again |
 
 ## How it works

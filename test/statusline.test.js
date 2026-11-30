@@ -25,9 +25,9 @@ test('matches the agreed design with single, even spacing', () => {
   const a = format(data(14.83, 3.0), now);
   const b = format(data(392.1, 78.4), now);
   const c = format(data(476, 95.2), now);
-  assert.strictEqual(a, 'B (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0% | $14.83 / $500.00 | R - 12/7/2026');
-  assert.strictEqual(b, 'B (7d) ▰▰▰▰▰▰▰▰▱▱ 78.4% | $392.10 / $500.00 | R - 12/7/2026');
-  assert.strictEqual(c, 'B (7d) ▰▰▰▰▰▰▰▰▰▱ 95.2% | $476.00 / $500.00 | R - 12/7/2026');
+  assert.strictEqual(a, 'Budget (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0% | $14.83 / $500.00 limit | Reset - 12/7/2026');
+  assert.strictEqual(b, 'Budget (7d) ▰▰▰▰▰▰▰▰▱▱ 78.4% | $392.10 / $500.00 limit | Reset - 12/7/2026');
+  assert.strictEqual(c, 'Budget (7d) ▰▰▰▰▰▰▰▰▰▱ 95.2% | $476.00 / $500.00 limit | Reset - 12/7/2026');
   for (const line of [a, b, c]) assert.ok(!/  /.test(line), `double space in: ${line}`);
 });
 
@@ -37,8 +37,8 @@ test('stale data is marked with *', () => {
 });
 
 test('states without data', () => {
-  assert.strictEqual(render(null, now), 'B (7d) loading…');
-  assert.strictEqual(render({ error: 'auth' }, now), 'B (7d) login needed');
-  assert.strictEqual(render({ error: 'network' }, now), 'B (7d) unavailable');
-  assert.ok(render({ error: 'network', data: data(14.83, 3.0) }, now).startsWith('B (7d) ▰'));
+  assert.strictEqual(render(null, now), 'Budget (7d) loading…');
+  assert.strictEqual(render({ error: 'auth' }, now), 'Budget (7d) login needed');
+  assert.strictEqual(render({ error: 'network' }, now), 'Budget (7d) unavailable');
+  assert.ok(render({ error: 'network', data: data(14.83, 3.0) }, now).startsWith('Budget (7d) ▰'));
 });
