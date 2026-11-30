@@ -4,7 +4,7 @@
 #   curl -fsSL <repo-raw-url>/install.sh | bash -s -- --force
 set -euo pipefail
 
-REPO_URL="${LILLY_STATUSLINE_REPO:-https://github.com/<org>/lilly-code-statusline.git}"
+REPO_URL="${LILLY_STATUSLINE_REPO:-https://github.com/<org>/lilly_code_statusline.git}"
 
 command -v node >/dev/null || { echo "✖ Node.js 18+ is required"; exit 1; }
 command -v git  >/dev/null || { echo "✖ git is required"; exit 1; }

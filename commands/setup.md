@@ -4,7 +4,7 @@ argument-hint: "[check | force | uninstall]"
 allowed-tools: Bash(node:*)
 ---
 
-Manage the lilly-code-statusline status line. The argument is: "$ARGUMENTS".
+Manage the lilly_code_statusline status line. The argument is: "$ARGUMENTS".
 
 Run exactly one command, based on the argument:
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Installs or removes lilly-code-statusline.
+// Installs or removes lilly_code_statusline.
 //
 //   node scripts/install.js              install (keeps an existing status line unless --force)
 //   node scripts/install.js --force      install, replacing an existing status line
 //   node scripts/install.js --uninstall  restore the previous status line and remove files
 //   node scripts/install.js --check      report whether it is installed and working
 //
-// It copies statusline.js to ~/.claude/lilly-code-statusline/, backs up
+// It copies statusline.js to ~/.claude/lilly_code_statusline/, backs up
 // ~/.claude/settings.json, and adds a single "statusLine" block.
 
 'use strict';
@@ -18,7 +18,7 @@ const { execFileSync } = require('child_process');
 
 const CLAUDE_DIR = path.join(os.homedir(), '.claude');
 const SETTINGS = path.join(CLAUDE_DIR, 'settings.json');
-const TARGET_DIR = path.join(CLAUDE_DIR, 'lilly-code-statusline');
+const TARGET_DIR = path.join(CLAUDE_DIR, 'lilly_code_statusline');
 const TARGET_SCRIPT = path.join(TARGET_DIR, 'statusline.js');
 const PREVIOUS_FILE = path.join(TARGET_DIR, 'previous-statusline.json');
 const SOURCE_SCRIPT = path.join(__dirname, 'statusline.js');
@@ -50,7 +50,7 @@ function backupSettings() {
   return backup;
 }
 
-const isOurs = sl => !!(sl && typeof sl.command === 'string' && sl.command.includes('lilly-code-statusline'));
+const isOurs = sl => !!(sl && typeof sl.command === 'string' && sl.command.includes('lilly_code_statusline'));
 
 function ourStatusLine() {
   return {
@@ -95,7 +95,7 @@ function install() {
   settings.statusLine = ourStatusLine();
   writeSettings(settings);
 
-  log('✔ Installed lilly-code-statusline');
+  log('✔ Installed lilly_code_statusline');
   log(`  script:   ${TARGET_SCRIPT}`);
   if (backup) log(`  backup:   ${backup}`);
   log(`  preview:  ${preview()}`);
@@ -115,7 +115,7 @@ function uninstall() {
     writeSettings(settings);
   }
   fs.rmSync(TARGET_DIR, { recursive: true, force: true });
-  log('✔ Removed lilly-code-statusline. Restart Claude Code.');
+  log('✔ Removed lilly_code_statusline. Restart Claude Code.');
 }
 
 function check() {

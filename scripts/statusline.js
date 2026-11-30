@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// lilly-code-statusline: shows your Lilly Code 7-day budget under the Claude Code prompt.
+// lilly_code_statusline: shows your Lilly Code 7-day budget under the Claude Code prompt.
 //
 //   B (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0%  | $14.83 / $500.00  | R - 12/7/2026
 //
@@ -16,7 +16,7 @@ const path = require('path');
 const { spawn, execFileSync } = require('child_process');
 
 const HOME = os.homedir();
-const DATA_DIR = path.join(HOME, '.claude', 'lilly-code-statusline');
+const DATA_DIR = path.join(HOME, '.claude', 'lilly_code_statusline');
 const CACHE_FILE = path.join(DATA_DIR, 'cache.json');
 const LOCK_FILE = path.join(DATA_DIR, 'refresh.lock');
 
@@ -158,7 +158,7 @@ async function refresh() {
     if (!token) return keepData({ error: 'auth', at: Date.now() });
 
     const res = await fetch(`${baseUrl().replace(/\/+$/, '')}/api/v1/users/me`, {
-      headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'lilly-code-statusline' },
+      headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'lilly_code_statusline' },
       signal: AbortSignal.timeout(HTTP_TIMEOUT_MS),
     });
     if (res.status === 401 || res.status === 403) return keepData({ error: 'auth', at: Date.now() });

@@ -1,4 +1,4 @@
-# lilly-code-statusline
+# lilly_code_statusline
 
 Your **Lilly Code 7-day budget**, always visible under the Claude Code prompt.
 
@@ -36,9 +36,9 @@ These are the same numbers as the **Budget (7d)** card on
 Inside Claude Code:
 
 ```
-/plugin marketplace add <org>/lilly-code-statusline
-/plugin install lilly-code-statusline@lilly-code-statusline
-/lilly-code-statusline:setup
+/plugin marketplace add <org>/lilly_code_statusline
+/plugin install lilly_code_statusline@lilly_code_statusline
+/lilly_code_statusline:setup
 ```
 
 Restart Claude Code.
@@ -48,20 +48,20 @@ Restart Claude Code.
 **Windows (PowerShell)**
 
 ```powershell
-irm https://raw.githubusercontent.com/<org>/lilly-code-statusline/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/<org>/lilly_code_statusline/main/install.ps1 | iex
 ```
 
 **macOS / Linux / Git Bash**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/<org>/lilly-code-statusline/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/<org>/lilly_code_statusline/main/install.sh | bash
 ```
 
 ### Option C: from a clone
 
 ```bash
-git clone https://github.com/<org>/lilly-code-statusline.git
-cd lilly-code-statusline
+git clone https://github.com/<org>/lilly_code_statusline.git
+cd lilly_code_statusline
 node scripts/install.js
 ```
 
@@ -71,7 +71,7 @@ Restart Claude Code after any option.
 
 The installer won't overwrite it. It stops and shows you the existing one. To replace it:
 
-- Plugin: `/lilly-code-statusline:setup force`
+- Plugin: `/lilly_code_statusline:setup force`
 - Script: `node scripts/install.js --force`
 - PowerShell: `$env:LILLY_STATUSLINE_FORCE = "1"` before the one-liner
 
@@ -84,7 +84,7 @@ node scripts/install.js --check       # is it wired up, and what does it show ri
 node scripts/install.js --uninstall   # restore your previous status line and remove files
 ```
 
-With the plugin: `/lilly-code-statusline:setup check` or `/lilly-code-statusline:setup uninstall`.
+With the plugin: `/lilly_code_statusline:setup check` or `/lilly_code_statusline:setup uninstall`.
 
 ## What you might see
 
@@ -101,7 +101,7 @@ With the plugin: `/lilly-code-statusline:setup check` or `/lilly-code-statusline
 Claude Code runs a [status line command](https://code.claude.com/docs/en/statusline)
 on every repaint. This one is built to be instant:
 
-1. It prints the last result from `~/.claude/lilly-code-statusline/cache.json` straight away.
+1. It prints the last result from `~/.claude/lilly_code_statusline/cache.json` straight away.
 2. If that result is over 60 seconds old, it starts a **background** refresh that:
    - gets a token from `lilly-code token`
    - calls `GET <ANTHROPIC_BASE_URL>/api/v1/users/me` on the Lilly gateway
@@ -120,7 +120,7 @@ on every repaint. This one is built to be instant:
 | File | Change |
 |---|---|
 | `~/.claude/settings.json` | Adds one `statusLine` block. A timestamped `.bak-*` copy is made first. |
-| `~/.claude/lilly-code-statusline/` | The script and its cache |
+| `~/.claude/lilly_code_statusline/` | The script and its cache |
 
 ## Development
 

@@ -1,5 +1,5 @@
 {
-  "name": "lilly-code-statusline",
+  "name": "lilly_code_statusline",
   "version": "1.0.0",
   "description": "Shows your Lilly Code 7-day budget under the Claude Code prompt: B (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0% | $14.83 / $500.00 | R - 12/7/2026",
   "author": { "name": "Aneesh Madupalli" },
