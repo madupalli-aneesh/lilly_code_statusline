@@ -25,13 +25,52 @@ Other messages you might see:
 ## Requirements
 
 - [`lilly-code`](https://lilly-code.gateway.llm.lilly.com) installed, and logged in (`lilly-code login`)
-- Node.js 18 or later
-- Claude Code
-- Windows, macOS or Linux
+- Node.js 18 or later (`node --version`)
+- git (`git --version`)
+- Claude Code, on Windows, macOS or Linux
 
 ## Install (about a minute)
 
-### Option A: Claude Code plugin (recommended)
+### Recommended: one command
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://raw.githubusercontent.com/madupalli-aneesh/lilly_code_statusline/main/install.ps1 | iex
+```
+
+**macOS / Linux**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/madupalli-aneesh/lilly_code_statusline/main/install.sh | bash
+```
+
+Then **restart Claude Code**. You should see a line like this when it finishes:
+
+```
+✔ Installed lilly_code_statusline
+  preview:  Budget (7d) ▰▱▱▱▱▱▱▱▱▱ 3.6% | $18.14 / $500.00 limit | Reset - 12/7/2026
+```
+
+### Using an AI assistant to install it
+
+Paste this into Claude Code (or any AI coding assistant):
+
+```text
+Install the Lilly Code budget status line by following
+https://github.com/madupalli-aneesh/lilly_code_statusline/blob/main/AI_INSTALL.md
+step by step. Ask me before replacing an existing status line.
+```
+
+[AI_INSTALL.md](AI_INSTALL.md) gives the assistant exact commands, the expected
+output of each step, and what to do when something fails. It also tells the
+assistant never to print your `lilly-code` token and not to edit
+`settings.json` by hand.
+
+### Other ways
+
+<details>
+<summary>Claude Code plugin</summary>
 
 Inside Claude Code:
 
@@ -41,23 +80,13 @@ Inside Claude Code:
 /lilly_code_statusline:setup
 ```
 
-Restart Claude Code.
+Then restart Claude Code. Use `/lilly_code_statusline:setup check`, `force` or
+`uninstall` for the other actions.
 
-### Option B: one command
+</details>
 
-**Windows (PowerShell)**
-
-```powershell
-irm https://raw.githubusercontent.com/madupalli-aneesh/lilly_code_statusline/main/install.ps1 | iex
-```
-
-**macOS / Linux / Git Bash**
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/madupalli-aneesh/lilly_code_statusline/main/install.sh | bash
-```
-
-### Option C: from a clone
+<details>
+<summary>From a clone (for developers)</summary>
 
 ```bash
 git clone https://github.com/madupalli-aneesh/lilly_code_statusline.git
@@ -65,26 +94,57 @@ cd lilly_code_statusline
 node scripts/install.js
 ```
 
-Restart Claude Code after any option.
+</details>
 
 ## Already have a status line?
 
-The installer won't overwrite it. It stops and shows you the existing one. To replace it:
+The installer won't overwrite it. It stops, shows you the existing one, and exits.
+To replace it:
 
-- Plugin: `/lilly_code_statusline:setup force`
-- Script: `node scripts/install.js --force`
-- PowerShell: `$env:LILLY_STATUSLINE_FORCE = "1"` before the one-liner
+**macOS / Linux**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/madupalli-aneesh/lilly_code_statusline/main/install.sh | bash -s -- --force
+```
+
+**Windows (PowerShell)**
+
+```powershell
+$env:LILLY_STATUSLINE_ACTION = "force"; irm https://raw.githubusercontent.com/madupalli-aneesh/lilly_code_statusline/main/install.ps1 | iex
+```
 
 Your old status line is saved and restored when you uninstall.
 
-## Check or remove it
+## Check, update or remove it
+
+**Check it's working**
 
 ```bash
-node scripts/install.js --check       # is it wired up, and what does it show right now?
-node scripts/install.js --uninstall   # restore your previous status line and remove files
+# macOS / Linux
+node ~/.claude/lilly_code_statusline/statusline.js --now
 ```
 
-With the plugin: `/lilly_code_statusline:setup check` or `/lilly_code_statusline:setup uninstall`.
+```powershell
+# Windows (PowerShell)
+node "$HOME\.claude\lilly_code_statusline\statusline.js" --now
+```
+
+**Update to the latest version:** run the install command again.
+
+**Uninstall**
+
+```bash
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/madupalli-aneesh/lilly_code_statusline/main/install.sh | bash -s -- --uninstall
+```
+
+```powershell
+# Windows (PowerShell)
+$env:LILLY_STATUSLINE_ACTION = "uninstall"; irm https://raw.githubusercontent.com/madupalli-aneesh/lilly_code_statusline/main/install.ps1 | iex
+```
+
+Uninstalling restores your previous status line, if you had one. Restart Claude
+Code afterwards.
 
 ## What you might see
 
@@ -93,7 +153,7 @@ With the plugin: `/lilly_code_statusline:setup check` or `/lilly_code_statusline
 | `Budget (7d) loading…` | First few seconds after install | Wait a moment |
 | `Budget (7d) login needed` | Your `lilly-code` token has expired | `lilly-code login` |
 | `… Reset - 12/7/2026 *` | Numbers are more than 5 min old (network issue) | Shows last known values; clears itself |
-| `Budget (7d) unavailable` | No data could be fetched yet | `node scripts/install.js --check` |
+| `Budget (7d) unavailable` | The gateway couldn't be reached | Check VPN / Lilly network, then run the check command above |
 | Nothing under the prompt | `lilly-code configure` may have reset your settings | Run the installer again |
 | Nothing under the prompt after changing Node versions (nvm, Homebrew) | The status line uses the Node it was installed with | Run the installer again |
 
