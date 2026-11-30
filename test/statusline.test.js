@@ -21,15 +21,14 @@ test('bar fills one block per started 10%, the last only at 100%', () => {
   assert.strictEqual(bar(140), '▰▰▰▰▰▰▰▰▰▰');
 });
 
-test('matches the agreed design and keeps separators aligned', () => {
+test('matches the agreed design with single, even spacing', () => {
   const a = format(data(14.83, 3.0), now);
   const b = format(data(392.1, 78.4), now);
   const c = format(data(476, 95.2), now);
-  assert.strictEqual(a, 'B (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0%  | $14.83 / $500.00  | R - 12/7/2026');
+  assert.strictEqual(a, 'B (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0% | $14.83 / $500.00 | R - 12/7/2026');
   assert.strictEqual(b, 'B (7d) ▰▰▰▰▰▰▰▰▱▱ 78.4% | $392.10 / $500.00 | R - 12/7/2026');
   assert.strictEqual(c, 'B (7d) ▰▰▰▰▰▰▰▰▰▱ 95.2% | $476.00 / $500.00 | R - 12/7/2026');
-  assert.strictEqual(a.indexOf('|'), b.indexOf('|'));
-  assert.strictEqual(a.lastIndexOf('|'), b.lastIndexOf('|'));
+  for (const line of [a, b, c]) assert.ok(!/  /.test(line), `double space in: ${line}`);
 });
 
 test('stale data is marked with *', () => {

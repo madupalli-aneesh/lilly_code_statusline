@@ -57,12 +57,13 @@ function format(c, now = Date.now()) {
   const pct = Math.max(0, c.pct);
   const tone = pct > 90 ? red : pct >= 70 ? yellow : green;
 
-  const pctText = `${pct.toFixed(1)}%`.padEnd(6); // "3.0%  " lines up with "78.4% "
-  const limit = money(c.limit);
-  const spend = `${money(c.cost)} / ${limit}`.padEnd(`${limit} / ${limit}`.length);
   const stale = now - c.fetchedAt > STALE_AFTER_MS ? ' *' : '';
 
-  return `B (${period}) ${tone(`${bar(pct)} ${pctText}`)}| ${spend} | R - ${resetDate(c.resetAt)}${stale}`;
+  return [
+    `B (${period}) ${tone(`${bar(pct)} ${pct.toFixed(1)}%`)}`,
+    `${money(c.cost)} / ${money(c.limit)}`,
+    `R - ${resetDate(c.resetAt)}${stale}`,
+  ].join(' | ');
 }
 
 function render(cache, now = Date.now()) {
