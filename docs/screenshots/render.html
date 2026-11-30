@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  :root { --bg:#0c0c0c; --fg:#cccccc; --dim:#767676; --green:#16c60c; --yellow:#f9f1a5; --red:#e74856; --accent:#d77757; --border:#4a4a4a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#1e1e1e; font-family:"Cascadia Mono","Cascadia Code",Consolas,monospace; }
+  .shot { padding:28px; display:inline-block; background:#1e1e1e; }
+  .win { width:980px; background:var(--bg); border-radius:10px; overflow:hidden; box-shadow:0 12px 40px rgba(0,0,0,.55); border:1px solid #333; }
+  .bar { height:36px; background:#2b2b2b; display:flex; align-items:center; padding:0 14px; gap:8px; color:#ddd; font:13px "Segoe UI",sans-serif; }
+  .bar .tab { background:var(--bg); padding:7px 14px; border-radius:6px 6px 0 0; margin-top:6px; }
+  .term { padding:18px 22px 20px; color:var(--fg); font-size:15px; line-height:1.55; white-space:pre; }
+  .dim { color:var(--dim); } .g { color:var(--green); } .y { color:var(--yellow); } .r { color:var(--red); }
+  .a { color:var(--accent); } .b { font-weight:bold; color:#fff; }
+  .box { border:1px solid var(--border); border-radius:6px; padding:4px 10px; margin:10px 0 4px; color:#fff; }
+  .caption { color:var(--dim); font:13px "Segoe UI",sans-serif; margin-left:2px; }
+  .row { margin:2px 0; }
+  .blk { font-family:"Segoe UI Symbol","Segoe UI Emoji",sans-serif; font-size:14px; letter-spacing:1px; }
+</style></head><body>
+
+<div class="shot" id="hero"><div class="win">
+  <div class="bar"><span class="tab">Claude Code — lilly_code_statusline</span></div>
+<div class="term"><span class="a">●</span> Found it. The token expiry check compares seconds with milliseconds.
+
+<span class="a">●</span> <span class="b">Update</span>(src/auth.ts)
+  <span class="dim">⎿  Updated src/auth.ts with 1 addition and 1 removal</span>
+
+<span class="a">●</span> Fixed. Sessions now expire after one hour, as intended.
+<div class="box">&gt; <span class="dim">Type your next message…</span></div>  Budget (7d) <span class="g"><span class="blk">▰▱▱▱▱▱▱▱▱▱</span> 3.6%</span> | $18.14 / $500.00 limit | Reset - 12/7/2026</div>
+</div></div>
+
+<div class="shot" id="states"><div class="win">
+  <div class="bar"><span class="tab">Budget levels</span></div>
+<div class="term"><div class="row">Budget (7d) <span class="g"><span class="blk">▰▱▱▱▱▱▱▱▱▱</span> 3.0%</span> | $14.83 / $500.00 limit | Reset - 12/7/2026     <span class="dim">under 70%</span></div><div class="row">Budget (7d) <span class="y"><span class="blk">▰▰▰▰▰▰▰▰▱▱</span> 78.4%</span> | $392.10 / $500.00 limit | Reset - 12/7/2026   <span class="dim">70–90%</span></div><div class="row">Budget (7d) <span class="r"><span class="blk">▰▰▰▰▰▰▰▰▰▱</span> 95.2%</span> | $476.00 / $500.00 limit | Reset - 12/7/2026   <span class="dim">over 90%</span></div></div>
+</div></div>
+
+<div class="shot" id="messages"><div class="win">
+  <div class="bar"><span class="tab">Other messages</span></div>
+<div class="term"><div class="row">Budget (7d) loading…                                                      <span class="dim">first seconds after install</span></div><div class="row">Budget (7d) <span class="y">login needed</span>                                                  <span class="dim">run: lilly-code login</span></div><div class="row">Budget (7d) <span class="g"><span class="blk">▰▱▱▱▱▱▱▱▱▱</span> 3.6%</span> | $18.14 / $500.00 limit | Reset - 12/7/2026 *    <span class="dim">* = last known numbers</span></div></div>
+</div></div>
+
+</body></html>

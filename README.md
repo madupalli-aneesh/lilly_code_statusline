@@ -2,18 +2,11 @@
 
 Your **Lilly Code 7-day budget**, always visible under the Claude Code prompt.
 
-```
-╭──────────────────────────────────────────────────────────────╮
-│ >                                                            │
-╰──────────────────────────────────────────────────────────────╯
-  Budget (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0% | $14.83 / $500.00 limit | Reset - 12/7/2026
-```
+![Budget line under the Claude Code prompt](docs/screenshots/hero.png)
 
-| Usage | Looks like |
-|---|---|
-| under 70% (green) | `Budget (7d) ▰▱▱▱▱▱▱▱▱▱ 3.0% \| $14.83 / $500.00 limit \| Reset - 12/7/2026` |
-| 70–90% (yellow) | `Budget (7d) ▰▰▰▰▰▰▰▰▱▱ 78.4% \| $392.10 / $500.00 limit \| Reset - 12/7/2026` |
-| over 90% (red) | `Budget (7d) ▰▰▰▰▰▰▰▰▰▱ 95.2% \| $476.00 / $500.00 limit \| Reset - 12/7/2026` |
+The bar and percentage change colour as you use more of your budget:
+
+![Green under 70%, yellow 70–90%, red over 90%](docs/screenshots/states.png)
 
 - **Budget (7d)**: budget for the current 7-day window
 - **▰▱ bar + %**: how much of it you've used (each block is 10%)
@@ -22,6 +15,12 @@ Your **Lilly Code 7-day budget**, always visible under the Claude Code prompt.
 
 These are the same numbers as the **Budget (7d)** card on
 <https://lilly-code.gateway.llm.lilly.com/usage>.
+
+Other messages you might see:
+
+![Loading, login needed, and stale numbers](docs/screenshots/messages.png)
+
+> Screenshots are illustrations of the real output; the numbers in yours come from your account.
 
 ## Requirements
 
@@ -36,7 +35,7 @@ These are the same numbers as the **Budget (7d)** card on
 Inside Claude Code:
 
 ```
-/plugin marketplace add <org>/lilly_code_statusline
+/plugin marketplace add madupalli-aneesh/lilly_code_statusline
 /plugin install lilly_code_statusline@lilly_code_statusline
 /lilly_code_statusline:setup
 ```
@@ -48,19 +47,19 @@ Restart Claude Code.
 **Windows (PowerShell)**
 
 ```powershell
-irm https://raw.githubusercontent.com/<org>/lilly_code_statusline/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/madupalli-aneesh/lilly_code_statusline/main/install.ps1 | iex
 ```
 
 **macOS / Linux / Git Bash**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/<org>/lilly_code_statusline/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/madupalli-aneesh/lilly_code_statusline/main/install.sh | bash
 ```
 
 ### Option C: from a clone
 
 ```bash
-git clone https://github.com/<org>/lilly_code_statusline.git
+git clone https://github.com/madupalli-aneesh/lilly_code_statusline.git
 cd lilly_code_statusline
 node scripts/install.js
 ```

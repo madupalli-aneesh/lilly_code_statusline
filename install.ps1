@@ -3,7 +3,7 @@
 # To replace an existing status line, set $env:LILLY_STATUSLINE_FORCE = "1" first.
 $ErrorActionPreference = 'Stop'
 
-$repo = if ($env:LILLY_STATUSLINE_REPO) { $env:LILLY_STATUSLINE_REPO } else { 'https://github.com/<org>/lilly_code_statusline.git' }
+$repo = if ($env:LILLY_STATUSLINE_REPO) { $env:LILLY_STATUSLINE_REPO } else { 'https://github.com/madupalli-aneesh/lilly_code_statusline.git' }
 
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js 18+ is required' }
 if (-not (Get-Command git  -ErrorAction SilentlyContinue)) { throw 'git is required' }
